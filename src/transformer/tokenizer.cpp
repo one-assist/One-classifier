@@ -11,6 +11,9 @@ vector<string> text_correction(string text){
     stringstream sentence(text);
     //split the string in a buffer of words
     while(sentence >> word){
+        if (!word.empty() && ispunct(word.back())) {
+            word.pop_back(); // Remove punctuation from the end of the word
+        }
         buffer.push_back(word);
     }
 
