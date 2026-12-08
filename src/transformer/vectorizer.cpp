@@ -10,16 +10,17 @@ const json DATASET = read_dataset();
 unordered_map<string, int> dataset_map(){
     unordered_map<string, int> string_id; //word, id
     int idx = 0;
-    int str_total = 0; //total number of words in the training set
     
-    for(auto& references : DATASET){
+    
+    for(const auto& references : DATASET){
         for(const string& str: references){
 
-            stringstream sentence(str);
-            string word;
-            while (sentence >> word) {
-                if(string_id.find(word) == string_id.end()){
-                    string_id.insert({word, idx});
+            vector<string> buffer = text_correction(str);
+
+            for(const string& word: buffer){
+                bool true_insert = string_id.insert({word, idx}).second; //insert returns a pair, the second element is true if the insertion was successful
+
+                if(true_insert){
                     idx++;
                 }
             }

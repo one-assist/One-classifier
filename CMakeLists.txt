@@ -18,12 +18,12 @@ target_include_directories(program PUBLIC include)
 
 file(COPY src/dataset DESTINATION ${CMAKE_BINARY_DIR}/src)
 
-#Tests Configuration
-file(GLOB_RECURSE TEST_SOURCES CONFIGURE_DEPENDS "tests/*.cpp")
+function(add_classifier_test name)
+    add_executable(test_${name} tests/${name}.cpp ${ARGN})
+    target_include_directories(test_${name} PRIVATE include)
+    add_test(NAME ${name} COMMAND test_${name})
+endfunction()
 
-if(TEST_SOURCES)
-    add_executable(run_tests ${TEST_SOURCES} ${LIB_SOURCES})
-    target_include_directories(run_tests PUBLIC include)
-    
-    add_test(NAME UnitTests COMMAND run_tests)
-endif()
+add_classifier_test(tokenizer src/transformer/tokenizer.cpp)
+add_classifier_test(vectorizer ${LIB_SOURCES})
+add_custom_target(run_tests DEPENDS test_tokenizer test_vectorizer)

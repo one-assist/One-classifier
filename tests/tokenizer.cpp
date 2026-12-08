@@ -1,3 +1,4 @@
+#include <cstdlib>
 #include "../include/tokenizer.hpp"
 
 void test_text_correction() {
@@ -6,14 +7,17 @@ void test_text_correction() {
     
     vector<string> output = text_correction(input);
 
-    //if you want to see the output of the test, run .build/run_tests
+
     cout << "output: ";
     for (const auto& word : output) {
         cout << word << " ";
     }
     cout << endl;
     
-    assert(output == expected_output);
+    if (output != expected_output) {
+        cerr << "Unexpected tokenizer output" << endl;
+        exit(EXIT_FAILURE);
+    }
 }
 
 int main() {
