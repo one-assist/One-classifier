@@ -4,11 +4,18 @@ vector<string> text_correction(string text){
     //The function converts the string to lowercase from beginning to end. 
     //It begins overwriting the "text" variable from the start.
     transform(text.begin(), text.end(), text.begin(), [](unsigned char c){
-         return tolower(c); });
+        if (ispunct(c)) {
+            return ' '; // Replace punctuation with space
+        }
+        
+        char chtr = tolower(c); 
+        return chtr; //return the lowercase character
+    });
     
     string word;
     vector<string> buffer;
     stringstream sentence(text);
+    
     //split the string in a buffer of words
     while(sentence >> word){
         if (!word.empty() && ispunct(word.back())) {
