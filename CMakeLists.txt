@@ -27,3 +27,13 @@ endfunction()
 add_classifier_test(tokenizer src/transformer/tokenizer.cpp)
 add_classifier_test(vectorizer ${LIB_SOURCES})
 add_custom_target(run_tests DEPENDS test_tokenizer test_vectorizer)
+
+# Execute all tests in sequence and show the result.
+add_custom_target(test_verbose
+    COMMAND ${CMAKE_CTEST_COMMAND} 
+    --test-dir ${CMAKE_BINARY_DIR} 
+    --verbose 
+    --parallel 1
+    DEPENDS run_tests
+    USES_TERMINAL
+)

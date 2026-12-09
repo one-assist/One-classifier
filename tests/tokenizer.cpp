@@ -21,8 +21,9 @@ void test_text_correction() {
 }
 
 int main() {
+    cout << "=== tokenizer ===" << endl;
     test_text_correction();
-    cout << "All tests passed!" << endl;
+    cout << "=== tokenizer: passed ===" << endl;
     return 0;
     
 }
