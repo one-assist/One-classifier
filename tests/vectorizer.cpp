@@ -16,9 +16,27 @@ void test_dataset_map() {
     }
 }
 
+void test_calculate_idf() {
+    unordered_map<string, int> vocabulary = dataset_map();
+    vector<double> idf_values = calculate_idf(vocabulary);
+    string result;
+
+    cout << "\n Output of calculate_idf():" << endl;
+    for (int i = 0; i < idf_values.size(); ++i) {
+        for (const auto& pair : vocabulary) {
+            if (pair.second == i) { // Find the corresponding word for the IDF value
+                result = pair.first;
+                break;
+            }
+        }
+        cout << "Word: " << result << ", IDF: " << idf_values[i] << endl;
+    }
+}
+
 int main() {
     cout << "=== vectorizer ===" << endl;
     test_dataset_map();
+    test_calculate_idf();
     cout << "=== vectorizer: passed ===" << endl;
     return 0;
 }

@@ -2,6 +2,8 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <cmath>
+#include <algorithm>
 
 const json DATASET = read_dataset();
 
@@ -18,7 +20,8 @@ unordered_map<string, int> dataset_map(){
             vector<string> buffer = text_correction(str);
 
             for(const string& word: buffer){
-                bool true_insert = string_id.insert({word, idx}).second; //insert returns a pair, the second element is true if the insertion was successful
+                //insert returns a pair, the second element is true if the insertion was successful
+                bool true_insert = string_id.insert({word, idx}).second; 
 
                 if(true_insert){
                     idx++;
@@ -30,27 +33,38 @@ unordered_map<string, int> dataset_map(){
     return string_id;
 }
 
- unordered_map<double, string> idf_map(){
-    const unordered_map<string, int>& trainer_map = dataset_map();
-    unordered_map<double, string> idf_id; //word idf, word id
-    int idx = 0; //total of sentences
-    int w_in_str = 0; //how many sentences contain a specific word
-    double idf;
-    
-    for(auto& reference : DATASET){
-        for(auto it = trainer_map.begin(); it != trainer_map.end(); it++){
-            for(const string& str: reference){
-                if(str.find(it->first) != string::npos){
-                    w_in_str++;
-                }
-            }
-            //The minimum IDF value is 1.0, and the maximum value is proportional to the number of sentences in the training set.
-            idf = log((1.0 + idx)/(1.0 + w_in_str)) + 1.0;
-            idf_id.insert({idf, it->first});
+vector<double> calculate_idf(const unordered_map<string, int>& vocabulary){
+    vector<double> idf_values(vocabulary.size());
+    int document_count = 0;
+
+    for(const auto& references : DATASET){
+        for(const string& sentence : references){
+            (void) sentence;
+            ++document_count;
         }
     }
 
-    return idf_id;
+    for(const auto& [word, id] : vocabulary){
+        int documents_with_word = 0;
+
+        for(const auto& references : DATASET){
+            for(const string& sentence : references){
+                vector<string> words = text_correction(sentence);
+                //Verify if the word is present in the current string, and if so, 
+                //increment the count of documents containing that word.
+                if(find(words.begin(), words.end(), word) != words.end()){
+                    ++documents_with_word;
+                    break;
+                }
+            }
+        }
+        
+        idf_values[id] = log(
+            (1.0 + document_count) / (1.0 + documents_with_word)
+        ) + 1.0;
+    }
+
+    return idf_values;
 }
 
 bool is_trained(const string& word, const unordered_map<string, int>& string_id){
