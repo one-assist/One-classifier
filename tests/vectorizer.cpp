@@ -33,10 +33,21 @@ void test_calculate_idf() {
     }
 }
 
+void test_tf_calculation() {
+    string text = "i want to see my tasks";
+    vector<double> tf_values = tf_calculation(dataset_map(), text);
+    
+    cout << "\nOutput of tf_calculation():" << endl;
+    for (size_t i = 0; i < tf_values.size(); ++i) {
+        cout << "TF value: " << tf_values[i] << endl;
+    }
+}
+
 int main() {
     cout << "=== vectorizer ===" << endl;
     test_dataset_map();
     test_calculate_idf();
+    test_tf_calculation();
     cout << "=== vectorizer: passed ===" << endl;
     return 0;
 }

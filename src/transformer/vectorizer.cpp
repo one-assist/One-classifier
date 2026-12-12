@@ -71,18 +71,27 @@ bool is_trained(const string& word, const unordered_map<string, int>& string_id)
     return string_id.find(word) != string_id.end();
 }
 
-double tf_calculation(const unordered_map<string, int>& term_fr, const int& frequency){
-    double current_fr = frequency;
-    double all_fr = 0; 
-    
-    for(auto it = term_fr.begin(); it != term_fr.end(); it++){
-        all_fr += it->second;
+vector<double> tf_calculation(const unordered_map<string, int>& vocabulary, const string& text){
+    vector<double> tf(vocabulary.size(), 0.0);
+    int total_words = 0;
+    vector<string> buffer = text_correction(text);
+
+    for(const string& word: buffer){
+        if(auto it = vocabulary.find(word); it != vocabulary.end()){
+            tf[it->second] += 1.0;
+        }
+        
+        total_words++;
     }
 
-    double tf = current_fr/all_fr;
+    for(double& value: tf){
+        value /= total_words;
+    }
+
     return tf;
 }
 
+/* 
 void frequency(vector<string>& buffer, const unordered_map<string, int>& vec_model){
     unordered_map<string, int> term_fr; 
     for(const string& text: buffer){
@@ -97,3 +106,4 @@ void frequency(vector<string>& buffer, const unordered_map<string, int>& vec_mod
         double tf = tf_calculation(term_fr, it-> second);
     }
 }
+*/
