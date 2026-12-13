@@ -7,7 +7,7 @@ int main(){
      
      const unordered_map<string, int>& model = dataset_map();
      vector<string> buffer = text_correction(text);
-     frequency(buffer, model);
+     
      
 }
 

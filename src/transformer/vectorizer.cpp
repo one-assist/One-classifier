@@ -67,10 +67,6 @@ vector<double> calculate_idf(const unordered_map<string, int>& vocabulary){
     return idf_values;
 }
 
-bool is_trained(const string& word, const unordered_map<string, int>& string_id){
-    return string_id.find(word) != string_id.end();
-}
-
 vector<double> tf_calculation(const unordered_map<string, int>& vocabulary, const string& text){
     vector<double> tf(vocabulary.size(), 0.0);
     int total_words = 0;
@@ -91,19 +87,18 @@ vector<double> tf_calculation(const unordered_map<string, int>& vocabulary, cons
     return tf;
 }
 
-/* 
-void frequency(vector<string>& buffer, const unordered_map<string, int>& vec_model){
-    unordered_map<string, int> term_fr; 
-    for(const string& text: buffer){
-        //selects only words that already exist in the vocabulary, discarding unknown words.
-        if(is_trained(text, vec_model)){
-            term_fr[text]++;
-        }
+vector<double> tf_idf(
+    const unordered_map<string, int>& vocabulary, 
+    const string& text,
+    const vector<double>& idf
+    ){
+        
+    vector<double> tf = tf_calculation(vocabulary, text);
+    vector<double> tf_idf(vocabulary.size());
+   
+    for(int i = 0; i < vocabulary.size(); i++){
+        tf_idf[i] = tf[i] * idf[i];
     }
 
-    for(auto it = term_fr.begin(); it != term_fr.end(); it++){
-        cout << it->first << ":" << it->second << endl;
-        double tf = tf_calculation(term_fr, it-> second);
-    }
+    return tf_idf;
 }
-*/
