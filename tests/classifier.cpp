@@ -1,4 +1,4 @@
-#include "../src/transformer/classifier.cpp"
+#include "../include/classifier.hpp"
 
 void test_intentions_id(){
     unordered_map<string, int> intentions = intentions_id();
