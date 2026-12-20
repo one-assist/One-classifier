@@ -1,26 +1,18 @@
 #include "../include/classifier.hpp"
 
-void test_intentions_id(){
-    unordered_map<string, int> intentions, sentences = intentions_id();
-    
-    vector<pair<string, int>> entries(intentions.begin(), intentions.end());
-    sort(entries.begin(), entries.end());
+void test_data_trainer(){
+    vector<TrainingSample> data = data_trainer();
 
-    vector<pair<string, int>> entries_str(sentences.begin(), sentences.begin());
-    
-    cout << "Output of intentions_id:" << endl;
-    for (const auto& pair : entries) {
-        cout << pair.first << ": " << pair.second << endl;
-    }
-
-    for (const auto& pair: sentences){
-        cout << pair.first << endl;
+    for(const TrainingSample& sample: data){
+        cout << "tf-idf:" << sample.values;
+        cout << "label:" << sample.id_class;
+        
     }
 
 }
 int main() {
     cout << "=== classifier ===" << endl;
-    test_intentions_id();
+    test_data_trainer();
     cout << "=== classifier: passed ===" << endl;
     return 0;
 }

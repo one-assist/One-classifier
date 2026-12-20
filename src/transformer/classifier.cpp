@@ -1,10 +1,13 @@
 #include "../include/classifier.hpp"
 #include <unordered_map>
 
-unordered_map<string, int> intentions_id(){
+vector<TrainingSample> data_trainer(){
     const json DATASET = read_dataset();
     unordered_map<string, int> label_to_id;
     vector <string> id_to_label;
+    TrainingSample sample;
+    vector<double> idf;
+    vector<TrainingSample> training_data;
     
     int label_id = 0;
 
@@ -13,18 +16,13 @@ unordered_map<string, int> intentions_id(){
         id_to_label.push_back(it.key());
         
         for(const string& str: it.value()){
-            int i = 0;
-            bool true_insert = sentences.insert({str, i}).second;
+            sample.values = tf_idf(DATASET, str, idf);
+            sample.id_class = label_id;
+            training_data.push_back(sample);
+        }
 
-            if(true_insert){
-                i++;
-            }
-        }
-        
-        if(true_insert){
-            idx++;
-        }
+        label_id++;
     }
 
-    return intentions, sentences;
+    return training_data;
 }
