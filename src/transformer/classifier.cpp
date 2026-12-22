@@ -1,7 +1,6 @@
 #include "../include/classifier.hpp"
-#include <unordered_map>
 
-vector<TrainingSample> data_trainer(){
+TrainingResult data_trainer(){
     const json DATASET = read_dataset();
     const unordered_map<string, int> vocabulary = dataset_map();
     vector<double> idf = calculate_idf(vocabulary);
@@ -26,5 +25,10 @@ vector<TrainingSample> data_trainer(){
         label_id++;
     }
 
-    return training_data;
+    return {training_data, id_to_label};
+}
+
+void initialize_weights(const vector<TrainingSample>& training_data, const vector<string>& id_to_label){
+    size_t n_features = training_data[0].values.size();
+    size_t n_id_class = id_to_label.size();
 }

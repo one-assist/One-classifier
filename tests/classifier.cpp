@@ -2,9 +2,11 @@
 #include "../include/classifier.hpp"
 
 void test_data_trainer() {
-    const vector<TrainingSample> data = data_trainer();
+    const TrainingResult result = data_trainer();
+    const vector<TrainingSample>& data = result.training_data;
 
     cout << "Training samples: " << data.size() << endl;
+    cout << "Classes: " << result.id_to_label.size() << endl;
 
     for (size_t sample_index = 0; sample_index < data.size(); ++sample_index) {
         const TrainingSample& sample = data[sample_index];
