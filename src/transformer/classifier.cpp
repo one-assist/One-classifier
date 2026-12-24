@@ -31,4 +31,19 @@ TrainingResult data_trainer(){
 void initialize_weights(const vector<TrainingSample>& training_data, const vector<string>& id_to_label){
     size_t n_features = training_data[0].values.size();
     size_t n_id_class = id_to_label.size();
+    
+    //intentions in rows and vector of word weights in columns
+    vector<vector<double>> weights(n_id_class, vector<double>(n_features, 0.0));
+    vector<double> bias(n_id_class, 0.0);
+    vector<double> scores(const TrainingSample training_data[0]);
+    
+    for(int c = 0; c < n_id_class; c++){
+        double sum = bias[c];
+        
+        for(int i = 0; i < n_features; i++){
+            sum += weights[c][i] * training_data[i].values[i];
+        }
+
+    
+    }
 }
