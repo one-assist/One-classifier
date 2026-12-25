@@ -11,3 +11,4 @@ struct TrainingResult {
 };
 
 TrainingResult data_trainer();
+vector<double> initialize_weights(const vector<TrainingSample>& training_data, const vector<string>& id_to_label);
