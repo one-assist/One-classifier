@@ -27,19 +27,20 @@ void test_data_trainer() {
     }
 }
 
-void test_classifier(){
+void test_initialize_weights(){
     TrainingResult result = data_trainer();
-    vector<double> scores = initialize_weights(result.training_data, result.id_to_label);
+    vector<double> scores = initialize_weights(result.training_data, result.id_to_label, result.sample);
 
+    cout << "\nTest Initialize Weights \n" << endl;
     for(int i = 0; i < result.id_to_label.size(); i++){
-        cout << result.id_to_label[i] << ":" << scores[i];
+        cout << result.id_to_label[i] << ":" << scores[i] << endl;
     }
 }
 
 int main() {
     cout << "=== classifier: start ===" << endl;
     test_data_trainer();
-    test_classifier();
+    test_initialize_weights();
     cout << "\n=== classifier: passed ===" << endl;
     return 0;
 }

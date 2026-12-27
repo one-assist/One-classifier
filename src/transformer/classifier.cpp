@@ -25,15 +25,20 @@ TrainingResult data_trainer(){
         label_id++;
     }
 
-    return {training_data, id_to_label};
+    return {training_data, id_to_label, sample};
 }
 
-vector<double> initialize_weights(const vector<TrainingSample>& training_data, const vector<string>& id_to_label){
+vector<double> initialize_weights(
+    const vector<TrainingSample>& training_data, 
+    const vector<string>& id_to_label,
+    const TrainingSample sample
+){
+    
     if (training_data.empty() || id_to_label.empty()) {
         return {};
     }
     
-    size_t n_features = training_data[0].values.size();
+    size_t n_features = sample.values.size();
     size_t n_id_class = id_to_label.size();
     
     //intentions in rows and vector of word weights in columns
@@ -45,7 +50,7 @@ vector<double> initialize_weights(const vector<TrainingSample>& training_data, c
         double sum = bias[c];
         
         for(int i = 0; i < n_features; i++){
-            sum += weights[c][i] * training_data[i].values[i];
+            sum += weights[c][i] * sample.values[i];
         }
         scores[c] = sum;
     }

@@ -8,7 +8,12 @@ struct TrainingSample {
 struct TrainingResult {
     vector<TrainingSample> training_data;
     vector<string> id_to_label;
+    TrainingSample sample;
 };
 
 TrainingResult data_trainer();
-vector<double> initialize_weights(const vector<TrainingSample>& training_data, const vector<string>& id_to_label);
+vector<double> initialize_weights(
+    const vector<TrainingSample>& training_data, 
+    const vector<string>& id_to_label,
+    const TrainingSample sample
+);
