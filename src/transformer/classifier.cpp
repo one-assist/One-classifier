@@ -1,4 +1,5 @@
 #include "../include/classifier.hpp"
+#include <cmath>
 
 TrainingResult data_trainer(){
     const json DATASET = read_dataset();
@@ -56,4 +57,25 @@ vector<double> initialize_weights(
     }
     
     return scores;
+}
+
+vector<double> softmax(const vector<double> scores){
+    double max_score;
+    double sum;
+    vector<double> probability;
+
+    for(int i = 1; i < scores.size(); i++){
+        if(scores[i - 1] > scores[i]){
+            max_score = scores[i - 1];
+        } 
+
+        sum += scores[i];
+    }
+
+    for(const double& score: scores){
+        double expo = exp(score) - max_score;
+        probability.push_back(expo/sum);
+    }
+
+    return probability;
 }

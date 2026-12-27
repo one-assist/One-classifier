@@ -37,10 +37,22 @@ void test_initialize_weights(){
     }
 }
 
+void test_softmax(){
+    TrainingResult result = data_trainer();
+    vector<double> scores = initialize_weights(result.training_data, result.id_to_label, result.sample);
+    vector<double> probability = softmax(scores);
+
+    cout << "\nTest SoftMax \n" << endl;
+    for(int i = 0; i < result.id_to_label.size(); i++){
+        cout << result.id_to_label[i] << ":" << probability[i] << endl;
+    }
+}
+
 int main() {
     cout << "=== classifier: start ===" << endl;
     test_data_trainer();
     test_initialize_weights();
+    test_softmax();
     cout << "\n=== classifier: passed ===" << endl;
     return 0;
 }

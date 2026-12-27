@@ -17,3 +17,4 @@ vector<double> initialize_weights(
     const vector<string>& id_to_label,
     const TrainingSample sample
 );
+vector<double> softmax(const vector<double> score);
