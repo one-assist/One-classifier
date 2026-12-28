@@ -41,11 +41,15 @@ void test_softmax(){
     TrainingResult result = data_trainer();
     vector<double> scores = initialize_weights(result.training_data, result.id_to_label, result.sample);
     vector<double> probability = softmax(scores);
-
+    double sum = 0.0;
+    
     cout << "\nTest SoftMax \n" << endl;
     for(int i = 0; i < result.id_to_label.size(); i++){
         cout << result.id_to_label[i] << ":" << probability[i] << endl;
+        sum += probability[i];
     }
+
+    cout << "\nSum of probabilities: " << sum << endl;
 }
 
 int main() {
