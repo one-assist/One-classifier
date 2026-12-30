@@ -52,11 +52,25 @@ void test_softmax(){
     cout << "\nSum of probabilities: " << sum << endl;
 }
 
+void test_loss(){
+    TrainingResult result = data_trainer();
+    vector<double> scores = initialize_weights(result.training_data, result.id_to_label, result.sample);
+    vector<double> probability = softmax(scores);
+    cout << "\nTest Loss \n" << endl;
+    
+    for(int correct_label = result.sample.id_class; correct_label >= 0; correct_label--){
+        double loss_value = loss(probability, correct_label);
+        cout << "Correct label: " << correct_label << endl;
+        cout << "Loss value: " << loss_value << endl;
+    }
+}
+
 int main() {
     cout << "=== classifier: start ===" << endl;
     test_data_trainer();
     test_initialize_weights();
     test_softmax();
+    test_loss();
     cout << "\n=== classifier: passed ===" << endl;
     return 0;
 }

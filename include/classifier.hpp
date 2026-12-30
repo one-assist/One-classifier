@@ -18,3 +18,4 @@ vector<double> initialize_weights(
     const TrainingSample sample
 );
 vector<double> softmax(const vector<double>& scores);
+double loss(const vector<double>& proba, int correct_label);

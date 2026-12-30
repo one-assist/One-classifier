@@ -2,7 +2,9 @@
 #include <algorithm>
 #include <cmath>
 
+//The data_trainer function processes the dataset to create training samples for a classifier.
 TrainingResult data_trainer(){
+    
     const json DATASET = read_dataset();
     const unordered_map<string, int> vocabulary = dataset_map();
     vector<double> idf = calculate_idf(vocabulary);
@@ -47,7 +49,8 @@ vector<double> initialize_weights(
     vector<vector<double>> weights(n_id_class, vector<double>(n_features, 0.0));
     vector<double> bias(n_id_class, 0.0);
     vector<double> scores(n_id_class, 0.0);
-    
+
+    //Calculate the scores for each class based on the weights and bias
     for(int c = 0; c < n_id_class; c++){
         double sum = bias[c];
         
@@ -60,6 +63,7 @@ vector<double> initialize_weights(
     return scores;
 }
 
+//The softmax function converts a vector of scores into probabilities that sum to 1.
 vector<double> softmax(const vector<double>& scores){
     if (scores.empty()) {
         return {};
@@ -69,6 +73,7 @@ vector<double> softmax(const vector<double>& scores){
     vector<double> probabilities(scores.size());
     double sum = 0.0;
 
+    //Calculate the exponentials of the scores and their sum
     for (size_t i = 0; i < scores.size(); ++i) {
         probabilities[i] = exp(scores[i] - max_score);
         sum += probabilities[i];
@@ -83,4 +88,14 @@ vector<double> softmax(const vector<double>& scores){
     }
 
     return probabilities;
+}
+
+//Function to calculate the loss based on the predicted probabilities and the correct label.
+double loss(const vector<double>& proba, int correct_label){
+
+    if (proba.empty() || correct_label < 0 || correct_label >= proba.size()) {
+        return 0.0;
+    }
+
+    return log(proba[correct_label]) * (-1.0);
 }
