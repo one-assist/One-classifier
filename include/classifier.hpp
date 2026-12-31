@@ -19,3 +19,4 @@ vector<double> initialize_weights(
 );
 vector<double> softmax(const vector<double>& scores);
 double loss(const vector<double>& proba, int correct_label);
+vector<double> error_intention(const vector<double>& proba, int correct_label);

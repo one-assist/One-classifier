@@ -32,6 +32,7 @@ TrainingResult data_trainer(){
     return {training_data, id_to_label, sample};
 }
 
+//The initialize_weights function initializes the weights for each class based on the training data and a sample.
 vector<double> initialize_weights(
     const vector<TrainingSample>& training_data, 
     const vector<string>& id_to_label,
@@ -98,4 +99,16 @@ double loss(const vector<double>& proba, int correct_label){
     }
 
     return log(proba[correct_label]) * (-1.0);
+}
+
+vector<double> error_intention(const vector<double>& proba, int correct_label){
+    vector<double> error(proba.size(), 0.0);
+
+    for(int i = 0; i < proba.size(); i++){
+        if(i == correct_label){
+            error[i] = proba[i] - 1.0;
+        }
+    }
+
+    return error;
 }

@@ -65,12 +65,27 @@ void test_loss(){
     }
 }
 
+void  test_error_intention(){
+    TrainingResult result = data_trainer();
+    vector<double> scores = initialize_weights(result.training_data, result.id_to_label, result.sample);
+    vector<double> probability = softmax(scores);
+
+    cout << "\nTest Error Intention \n" << endl;
+
+    for(int i = 0; i < result.id_to_label.size(); i++){
+        vector<double> error = error_intention(probability, i);
+        cout << "Correct label: " << i << endl;
+        cout << "Error value: " << error[i] << endl;
+    }
+}
+
 int main() {
     cout << "=== classifier: start ===" << endl;
     test_data_trainer();
     test_initialize_weights();
     test_softmax();
     test_loss();
+    test_error_intention();
     cout << "\n=== classifier: passed ===" << endl;
     return 0;
 }
